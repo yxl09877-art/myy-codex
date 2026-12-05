@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>映间 FRAME NOTES | AI 影评实验</title><meta name="description" content="按真实热度发现电影与剧集，阅读基于同一材料的 AI 影评实验。"><link rel="stylesheet" href="style.css"><script defer src="data.js"></script><script defer src="app.js"></script></head>
 <body><a class="skip" href="#main">跳到内容</a><header class="top"><div class="shell nav"><a class="logo" href="./">映间 <small>FRAME NOTES</small></a><div><a href="#method">评测方法</a><a href="../../">作品集 ↗</a></div></div></header>
-<main class="shell" id="main"><section class="hero"><p class="eyebrow"><span></span> A FILM DISCOVERY & AI REVIEW LAB</p><h1>大家在看什么，<br><em>AI 又看出了什么？</em></h1><p>先从观看热度找片，再读 AI 独立分析。热度、人类评分、模型解读，各自有出处。</p><a href="#film/green-book" class="primary">看《绿皮书》实验 ↗</a><div class="mark" aria-hidden="true">24<span>FPS</span></div></section>
+<main class="shell" id="main"><section class="hero"><p class="eyebrow"><span></span> A FILM DISCOVERY & AI REVIEW LAB</p><h1>大家在看什么，<br><em>AI 又看出了什么？</em></h1><p>先从观看热度找片，再读 AI 独立分析。热度、人类评分、模型解读，各自有出处。</p><a href="#film/green-book" class="primary">看《绿皮书》实验 ↗</a> <a href="#film/from" class="secondary">试评热门剧集 FROM</a><div class="mark" aria-hidden="true">24<span>FPS</span></div></section>
 <section class="section"><div class="sectionHead"><div><p class="eyebrow">01 / DISCOVER</p><h2>电影与剧集</h2></div><p>三个不同口径的热度快照，不混排。</p></div>
 <label class="search">搜索影片、剧集或英文名<input id="query" type="search" placeholder="试试「小森林」或 FROM"></label><div id="filters" class="filters" aria-label="片目筛选"></div><p id="counts" class="muted" aria-live="polite"></p><div id="catalog"></div></section>
 <section class="section detail" id="detail" hidden></section>
 <section class="section" id="method"><p class="eyebrow">02 / METHODOLOGY</p><h2>评分是怎么来的？</h2>
-<div class="methodgrid"><article><h3>热度不是口碑</h3><p>Netflix 是观看次数，JustWatch 是站内互动，内地院线是当日票房。它们各自保留范围、时间和单位。</p></article><article><h3>模型没看过整片</h3><p>同一段自写材料，不提供人类影评、评分、奖项，不联网。无法判断的项目留空；这不能证明训练数据没有收录现有影评。</p></article><article><h3>两套标准，分开看</h3><p>模型可先自定标准，再按统一的叙事、画面、情感量表回答。不同自定标准的分数不能直接横比，也不为缺失项算零分。</p></article></div>
+<div class="methodgrid"><article><h3>热度不是口碑</h3><p>Netflix 是观看次数，JustWatch 是站内互动，内地院线是当日票房。它们各自保留范围、时间和单位。</p></article><article><h3>模型没看过整片</h3><p>请用同一段自写材料，不提供片名、人类影评、评分或奖项，并关掉搜索。无法判断的项目留空；这不能证明训练数据没有收录现有影评。</p></article><article><h3>两套标准，分开看</h3><p>模型可先自定标准，再按统一的叙事、画面、情感量表回答。不同自定标准的分数不能直接横比，也不为缺失项算零分。</p></article></div>
 <details><summary>Arena Text 榜前十（2026-12-05 快照）</summary><p>衡量通用文本对话偏好，不是电影评审能力，也不是本站测评结果。榜单席位集中在三家海外厂商，因此另建国内外各五家的候选面板。</p><ol id="arena"></ol><a href="https://arena.ai/leaderboard/chat/text" target="_blank" rel="noopener noreferrer">Arena 原榜 ↗</a></details>
 <p class="muted">个人评分、收藏和手动导入结果仅存在当前浏览器，网站没有账号或上传服务。</p></section>
 </main><footer class="shell foot">映间 FRAME NOTES <span>热度快照 · 不是实时查询 · 无广告</span></footer></body></html>

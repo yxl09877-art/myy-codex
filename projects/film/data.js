@@ -44,7 +44,11 @@ const hot=[
  ['magic','魔法秘境','电影','china','日票房',3,'¥577.47 万'],
  ['monkey-king','西游记之真假美猴王','电影','china','日票房',4,'¥573.74 万']
 ].map(([id,title,type,source,category,rank,metric])=>({id,title,type,source,category,rank,metric,palette:art[source],url:source==='justwatch'&&type==='剧集'?J+'?t=shows':sources[source].url}));
-const titles=[...seeded,...hot];
+const readyBriefs={
+ from:{brief:'旅客进入一座无法离开的小镇。被困的人白天寻找出路，同时必须在夜间面对来自林中的威胁。',briefSource:'https://paramountglobalcontent.com/title/from'},
+ 'the-empress':{brief:'战争归来的皇帝因战场上的损失而痛苦。皇后努力维系两人的关系，也试图为帝国的未来发声；宫廷的压力、她的健康与婚姻中的裂痕让她不得不离开维也纳休养。',briefSource:'https://about.netflix.com/en/news/the-empress-date-announcement-of-the-final-and-third-season'}
+};
+const titles=[...seeded,...hot.map(f=>({...f,...readyBriefs[f.id]}))];
 const arena=['Gemini 4 Carbon · High','Gemini 4 Argon · High','Gemini 4 Neon · xHigh','Muse Wonder · Max','Claude Opus 5.5 · High','Claude Fable 5 · High','Claude Opus 4.6 · High','Claude Fable 5.2 · Max','Claude Fable 5.1 · Max','Claude Opus 4.7 · High'];
 const panel=[
  ['claude','Claude Fable 5.2 Max','海外'],['gpt','GPT-6.2 Astra Max','海外'],['gemini','Gemini 4 Neon xHigh','海外'],['muse','Muse Wonder Full Max','海外'],['grok','Grok 4.7 xHigh','海外'],
