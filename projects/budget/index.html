@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每周预算护栏 · Web 作品 09</title><style>
+:root{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;color:#142425;background:#f5f3ec;--accent:#17685b;--line:#d7dfd7;--shade:#e8efe8}
+*{box-sizing:border-box}body{margin:0}a{color:var(--accent);text-underline-offset:.22em}main{max-width:850px;margin:auto;padding:28px 22px 44px}header{padding:34px 0 20px}.eyebrow{font-size:.84rem;letter-spacing:.18em;color:var(--accent);font-weight:750}h1{font-size:clamp(2.25rem,7vw,4.2rem);line-height:1.05;margin:.32em 0 .27em;letter-spacing:-.045em}p{line-height:1.65;margin:.65em 0}header p{max-width:45em;color:#405653}.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:clamp(17px,4vw,30px);box-shadow:0 10px 25px #173c3110}h2{font-size:1.3rem;margin:0 0 1em}label{display:block;font-weight:650;margin:.8rem 0}input,textarea{width:100%;font:inherit;padding:.62em;border:1px solid #8eaaa1;border-radius:8px;color:inherit;background:#fdfefc;display:block;margin:.32em 0}textarea{min-height:5em;resize:vertical}button{font:inherit;font-weight:700;padding:.68em 1em;border:0;border-radius:9px;color:white;background:var(--accent);cursor:pointer}button.secondary{color:#163e38;background:var(--shade)}button+button{margin-left:.35em}:focus-visible{outline:3px solid #3da89c;outline-offset:3px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.result{padding:14px 15px;background:var(--shade);border-radius:12px;margin-top:20px;min-height:54px;white-space:pre-wrap;overflow-wrap:anywhere}.result:empty{display:none}.meta{font-size:.86rem;color:#405653}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;min-width:430px}th,td{border-bottom:1px solid var(--line);text-align:left;padding:8px}th{font-size:.85rem}td input{min-width:4.5em}.entry{border-top:1px solid var(--line);padding:14px 0}.entry:last-child{padding-bottom:0}.entry p{margin:.4em 0;overflow-wrap:anywhere}.small{font-size:.86rem;padding:.4em .65em}.group{margin-top:18px}.bad{color:#902e25}.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(max-width:500px){main{padding:18px 15px 38px}.grid{grid-template-columns:1fr}header{padding:26px 0 14px}}
+</style></head>
+<body><main><nav aria-label="导航"><a href="../../index.html">← 作品集</a></nav>
+<header><span class="eyebrow">09 / PLANNING</span><h1>每周预算护栏</h1><p>先留出固定开销和缓冲，再把可自由花费的钱按剩余天数分配。此工具只做算术。</p></header>
+<section class="panel" aria-label="每周预算护栏">
+<form id="form"><h2>本周剩余安排</h2><div class="grid"><label>本周总额度（元）<input id="income" type="number" min="0" max="1000000000" step="0.01" value="1000" required></label>
+<label>本周已花（元）<input id="spent" type="number" min="0" max="1000000000" step="0.01" value="270" required></label>
+<label>接下来必付、尚未支付（元）<input id="fixed" type="number" min="0" max="1000000000" step="0.01" value="200" required></label>
+<label>预留缓冲（元）<input id="reserve" type="number" min="0" max="1000000000" step="0.01" value="100" required></label>
+<label>剩余天数<input id="days" type="number" min="0" max="7" step="1" value="4" required></label></div>
+<button>算剩余预算</button></form><div id="result" class="result" role="status"></div>
+<p class="meta">别在“已花”和“尚未支付”中重复填一笔开销。示例金额与你的账户无关。</p>
+</section>
+<footer><p class="meta">隐私：仅在你的浏览器里计算，不保存或上传输入。</p></footer></main>
+<script>'use strict';const q=(s)=>document.querySelector(s); const val=(s)=>q(s).value.trim();
+const show=(s,bad=false)=>{const el=q('#result');el.textContent=s;el.classList.toggle('bad',bad);};
+
+const fmt=c=>'¥'+(c/100).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+function calculate(){
+ const [income,spent,fixed,reserve]=['#income','#spent','#fixed','#reserve'].map(s=>Math.round(Number(val(s))*100));
+ const days=Number(val('#days')),remain=income-spent-fixed-reserve;
+ if(remain<0)return show('按当前安排，额度还差 '+fmt(-remain)+'。\n每日自由额度：¥0.00。可重新检查开销是否重复，或调整安排。',true);
+ show('当前可自由使用：'+fmt(remain)+'。\n'+(days>0?'按 '+days+' 天均分，每天 '+fmt(Math.floor(remain/days))+'（向下取到分）。':'已无剩余天数，不计算日均。'));
+}
+q('#form').onsubmit=e=>{e.preventDefault();calculate();};calculate();
+</script></body></html>

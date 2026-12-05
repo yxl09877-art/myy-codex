@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>问卷分母检查 · Web 作品 07</title><style>
+:root{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;color:#142425;background:#f5f3ec;--accent:#17685b;--line:#d7dfd7;--shade:#e8efe8}
+*{box-sizing:border-box}body{margin:0}a{color:var(--accent);text-underline-offset:.22em}main{max-width:850px;margin:auto;padding:28px 22px 44px}header{padding:34px 0 20px}.eyebrow{font-size:.84rem;letter-spacing:.18em;color:var(--accent);font-weight:750}h1{font-size:clamp(2.25rem,7vw,4.2rem);line-height:1.05;margin:.32em 0 .27em;letter-spacing:-.045em}p{line-height:1.65;margin:.65em 0}header p{max-width:45em;color:#405653}.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:clamp(17px,4vw,30px);box-shadow:0 10px 25px #173c3110}h2{font-size:1.3rem;margin:0 0 1em}label{display:block;font-weight:650;margin:.8rem 0}input,textarea{width:100%;font:inherit;padding:.62em;border:1px solid #8eaaa1;border-radius:8px;color:inherit;background:#fdfefc;display:block;margin:.32em 0}textarea{min-height:5em;resize:vertical}button{font:inherit;font-weight:700;padding:.68em 1em;border:0;border-radius:9px;color:white;background:var(--accent);cursor:pointer}button.secondary{color:#163e38;background:var(--shade)}button+button{margin-left:.35em}:focus-visible{outline:3px solid #3da89c;outline-offset:3px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.result{padding:14px 15px;background:var(--shade);border-radius:12px;margin-top:20px;min-height:54px;white-space:pre-wrap;overflow-wrap:anywhere}.result:empty{display:none}.meta{font-size:.86rem;color:#405653}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;min-width:430px}th,td{border-bottom:1px solid var(--line);text-align:left;padding:8px}th{font-size:.85rem}td input{min-width:4.5em}.entry{border-top:1px solid var(--line);padding:14px 0}.entry:last-child{padding-bottom:0}.entry p{margin:.4em 0;overflow-wrap:anywhere}.small{font-size:.86rem;padding:.4em .65em}.group{margin-top:18px}.bad{color:#902e25}.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(max-width:500px){main{padding:18px 15px 38px}.grid{grid-template-columns:1fr}header{padding:26px 0 14px}}
+</style></head>
+<body><main><nav aria-label="导航"><a href="../../index.html">← 作品集</a></nav>
+<header><span class="eyebrow">07 / RESEARCH</span><h1>问卷分母检查</h1><p>“66.7% 的人愿意复购”具体是哪些人？把符合条件、实际作答和选择目标答案的人分开。</p></header>
+<section class="panel" aria-label="问卷分母检查">
+<form id="form"><h2>填写人数</h2><div class="grid"><label>符合条件 <input id="eligible" type="number" min="0" max="1000000000" step="1" value="60" required></label>
+<label>实际作答 <input id="responded" type="number" min="0" max="1000000000" step="1" value="54" required></label>
+<label>选择目标答案 <input id="yes" type="number" min="0" max="1000000000" step="1" value="36" required></label></div>
+<button>检查并计算</button></form><div id="result" class="result" role="status"></div>
+<p class="meta">不把“没答”算作“没有选择”。默认输入是教学假设，不是真实调研。</p>
+</section>
+<footer><p class="meta">隐私：仅在你的浏览器里计算，不保存或上传输入。</p></footer></main>
+<script>'use strict';const q=(s)=>document.querySelector(s); const val=(s)=>q(s).value.trim();
+const show=(s,bad=false)=>{const el=q('#result');el.textContent=s;el.classList.toggle('bad',bad);};
+
+const percent=(n,d)=>d?(100*n/d).toFixed(1)+'%':'不适用（分母为 0）';
+function calculate(){
+ const a=['#eligible','#responded','#yes'].map(s=>val(s));const [n,r,y]=a.map(Number);
+ if(a.some(x=>!x)||![n,r,y].every(x=>Number.isSafeInteger(x)&&x>=0)||y>r||r>n)return show('人数必须满足：0 ≤ 选择目标答案 ≤ 实际作答 ≤ 符合条件。',true);
+ show('目标答案占有效作答：'+y+' / '+r+' = '+percent(y,r)+'\n作答覆盖率：'+r+' / '+n+' = '+percent(r,n)+'\n符合条件但未答：'+(n-r)+' 人。'+(!r?' 没有作答，不能推断倾向。':''));
+}
+q('#form').onsubmit=e=>{e.preventDefault();calculate();};calculate();
+</script></body></html>

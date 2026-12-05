@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>增长实验卡 · Web 作品 08</title><style>
+:root{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;color:#142425;background:#f5f3ec;--accent:#17685b;--line:#d7dfd7;--shade:#e8efe8}
+*{box-sizing:border-box}body{margin:0}a{color:var(--accent);text-underline-offset:.22em}main{max-width:850px;margin:auto;padding:28px 22px 44px}header{padding:34px 0 20px}.eyebrow{font-size:.84rem;letter-spacing:.18em;color:var(--accent);font-weight:750}h1{font-size:clamp(2.25rem,7vw,4.2rem);line-height:1.05;margin:.32em 0 .27em;letter-spacing:-.045em}p{line-height:1.65;margin:.65em 0}header p{max-width:45em;color:#405653}.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:clamp(17px,4vw,30px);box-shadow:0 10px 25px #173c3110}h2{font-size:1.3rem;margin:0 0 1em}label{display:block;font-weight:650;margin:.8rem 0}input,textarea{width:100%;font:inherit;padding:.62em;border:1px solid #8eaaa1;border-radius:8px;color:inherit;background:#fdfefc;display:block;margin:.32em 0}textarea{min-height:5em;resize:vertical}button{font:inherit;font-weight:700;padding:.68em 1em;border:0;border-radius:9px;color:white;background:var(--accent);cursor:pointer}button.secondary{color:#163e38;background:var(--shade)}button+button{margin-left:.35em}:focus-visible{outline:3px solid #3da89c;outline-offset:3px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.result{padding:14px 15px;background:var(--shade);border-radius:12px;margin-top:20px;min-height:54px;white-space:pre-wrap;overflow-wrap:anywhere}.result:empty{display:none}.meta{font-size:.86rem;color:#405653}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;min-width:430px}th,td{border-bottom:1px solid var(--line);text-align:left;padding:8px}th{font-size:.85rem}td input{min-width:4.5em}.entry{border-top:1px solid var(--line);padding:14px 0}.entry:last-child{padding-bottom:0}.entry p{margin:.4em 0;overflow-wrap:anywhere}.small{font-size:.86rem;padding:.4em .65em}.group{margin-top:18px}.bad{color:#902e25}.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(max-width:500px){main{padding:18px 15px 38px}.grid{grid-template-columns:1fr}header{padding:26px 0 14px}}
+</style></head>
+<body><main><nav aria-label="导航"><a href="../../index.html">← 作品集</a></nav>
+<header><span class="eyebrow">08 / GO TO MARKET</span><h1>增长实验卡</h1><p>从一个具体用户和一个可观察的动作开始。在花时间做推广前，先写清楚什么结果会让你改变主意。</p></header>
+<section class="panel" aria-label="增长实验卡">
+<form id="form"><h2>设计一次对照实验</h2>
+<label>目标用户 <input id="audience" required maxlength="120" placeholder="例：刚浏览完价格页但没注册的访客"></label>
+<label>只改一个动作 <textarea id="hypothesis" required maxlength="400" placeholder="例：把产品截图换成一段 20 秒演示"></textarea></label>
+<label>主要指标与分母 <input id="metric" required maxlength="160" placeholder="例：注册人数 ÷ 随机分配到该组的访客人数"></label>
+<div class="grid"><label>成功标准（相对提升，%） <input id="threshold" type="number" min="0" step="0.1" max="1000" required value="10"></label>
+<label>观察天数 <input id="days" type="number" min="1" step="1" max="365" required value="14"></label></div>
+<button>生成实验卡</button><button type="button" id="download" class="secondary" hidden>下载文本</button>
+</form><div id="result" class="result" role="status"></div><p class="meta">成功阈值不是统计显著性。实验前还应按基准转化率和预期效果估算样本量。</p>
+</section>
+<footer><p class="meta">隐私：输入仅在当前页面处理，下载会生成本地文本，不会上传。</p></footer></main>
+<script>'use strict';const q=(s)=>document.querySelector(s); const val=(s)=>q(s).value.trim();
+const show=(s,bad=false)=>{const el=q('#result');el.textContent=s;el.classList.toggle('bad',bad);};
+
+let card='';
+q('#form').onsubmit=e=>{e.preventDefault();
+ const audience=val('#audience'), action=val('#hypothesis'),metric=val('#metric');
+ if(!audience||!action||!metric){card='';q('#download').hidden=true;return show('请完整填写目标用户、改动及指标。',true);}
+ const threshold=val('#threshold'), days=val('#days');
+ card='目标用户：'+audience+'\n假设：对目标用户实施「'+action+'」后，主要指标相对提升至少 '+threshold+'%。\n对照：把符合条件的访客随机分成两组；A 组保留原版本，B 组只做上述改动。\n主要指标：'+metric+'。观察 '+days+' 天；使用同一入组和观察口径。\n复盘：记录每组分子和分母，同时查看投诉或退订等反向信号。上线与否另结合样本量、置信区间和业务影响。';
+ show(card);q('#download').hidden=false;};
+q('#download').onclick=()=>{if(!card)return;const u=URL.createObjectURL(new Blob([card],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='GTM-实验卡.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
+</script></body></html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>加权决策表 · Web 作品 10</title><style>
+:root{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;color:#142425;background:#f5f3ec;--accent:#17685b;--line:#d7dfd7;--shade:#e8efe8}
+*{box-sizing:border-box}body{margin:0}a{color:var(--accent);text-underline-offset:.22em}main{max-width:850px;margin:auto;padding:28px 22px 44px}header{padding:34px 0 20px}.eyebrow{font-size:.84rem;letter-spacing:.18em;color:var(--accent);font-weight:750}h1{font-size:clamp(2.25rem,7vw,4.2rem);line-height:1.05;margin:.32em 0 .27em;letter-spacing:-.045em}p{line-height:1.65;margin:.65em 0}header p{max-width:45em;color:#405653}.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:clamp(17px,4vw,30px);box-shadow:0 10px 25px #173c3110}h2{font-size:1.3rem;margin:0 0 1em}label{display:block;font-weight:650;margin:.8rem 0}input,textarea{width:100%;font:inherit;padding:.62em;border:1px solid #8eaaa1;border-radius:8px;color:inherit;background:#fdfefc;display:block;margin:.32em 0}textarea{min-height:5em;resize:vertical}button{font:inherit;font-weight:700;padding:.68em 1em;border:0;border-radius:9px;color:white;background:var(--accent);cursor:pointer}button.secondary{color:#163e38;background:var(--shade)}button+button{margin-left:.35em}:focus-visible{outline:3px solid #3da89c;outline-offset:3px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.result{padding:14px 15px;background:var(--shade);border-radius:12px;margin-top:20px;min-height:54px;white-space:pre-wrap;overflow-wrap:anywhere}.result:empty{display:none}.meta{font-size:.86rem;color:#405653}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;min-width:430px}th,td{border-bottom:1px solid var(--line);text-align:left;padding:8px}th{font-size:.85rem}td input{min-width:4.5em}.entry{border-top:1px solid var(--line);padding:14px 0}.entry:last-child{padding-bottom:0}.entry p{margin:.4em 0;overflow-wrap:anywhere}.small{font-size:.86rem;padding:.4em .65em}.group{margin-top:18px}.bad{color:#902e25}.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(max-width:500px){main{padding:18px 15px 38px}.grid{grid-template-columns:1fr}header{padding:26px 0 14px}}
+</style></head>
+<body><main><nav aria-label="导航"><a href="../../index.html">← 作品集</a></nav>
+<header><span class="eyebrow">10 / DECISIONS</span><h1>加权决策表</h1><p>先定自己在意的维度，再填分数。改一项权重就能检查：哪个偏好真正左右结论。</p></header>
+<section class="panel" aria-label="加权决策表">
+<form id="form"><h2>比较两个方案</h2><div class="grid"><label>方案 A <input id="a" maxlength="60" value="方案 A" required></label><label>方案 B <input id="b" maxlength="60" value="方案 B" required></label></div>
+<div class="scroll"><table><thead><tr><th scope="col">维度</th><th scope="col">权重</th><th scope="col">A：0–10 分</th><th scope="col">B：0–10 分</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="meta">0 权重表示不纳入计算；权重不必合计 100。高分表示更符合你的需求。</p>
+<button>比较结果</button></form><div id="result" class="result" role="status"></div>
+</section>
+<footer><p class="meta">隐私：仅在你的浏览器里计算，不保存或上传输入。</p></footer></main>
+<script>'use strict';const q=(s)=>document.querySelector(s); const val=(s)=>q(s).value.trim();
+const show=(s,bad=false)=>{const el=q('#result');el.textContent=s;el.classList.toggle('bad',bad);};
+
+const initial=[['最重要的目标',5,8,7],['时间与精力',3,6,9],['风险可接受度',2,8,7]];
+function makeField(i,j,v){
+ const inp=document.createElement('input');inp.id='f'+i+j;inp.value=v;inp.required=true;
+ inp.setAttribute('aria-label',(i+1)+' 行 '+['维度','权重','A 分数','B 分数'][j]);
+ if(j===0){inp.maxLength=35;}else{inp.type='number';inp.min='0';inp.max=j===1?'100':'10';inp.step='0.1';}
+ return inp;
+}
+for(const [i,r] of initial.entries()){const tr=document.createElement('tr');for(const [j,v] of r.entries()){const td=document.createElement('td');td.append(makeField(i,j,v));tr.append(td);}q('#rows').append(tr);}
+function calculate(){
+ const get=(i,j)=>val('#f'+i+j);let total=0,sa=0,sb=0,nudge=0,reason='';
+ for(let i=0;i<initial.length;i++){
+  const label=get(i,0), w=Number(get(i,1)), a=Number(get(i,2)), b=Number(get(i,3));
+  if(!label)return show('请为所有维度命名。',true);total+=w;sa+=a*w;sb+=b*w;
+  const delta=(a-b)*w;if(Math.abs(delta)>Math.abs(nudge)){nudge=delta;reason=label;}
+ }
+ if(!total)return show('至少一个维度的权重必须大于 0。',true);
+ const A=val('#a'), B=val('#b');if(!A||!B)return show('请输入两个方案名称。',true);
+ const tied=Math.abs(sa-sb)<1e-8;
+ show(A+'：'+(sa/total).toFixed(2)+' / 10\n'+B+'：'+(sb/total).toFixed(2)+' / 10\n'+(tied?'按当前权重得分相同。':(sa>sb?A:B)+' 在这组输入下领先。')+(reason?'\n最能拉开差距的维度：'+reason+'（倾向 '+(nudge>0?A:B)+'）。':''));
+}
+q('#form').onsubmit=e=>{e.preventDefault();calculate();};calculate();
+</script></body></html>
